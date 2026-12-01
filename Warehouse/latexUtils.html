@@ -12,25 +12,42 @@
 		<article>
             <small><a href="/warehouse.html">¬Back to index</a></small>
 			<h1>LaTex utilities</h1>
+            <b>Settings location:</b> <code>~/.config/texstudio/texstidio.ini</code> + <code>macro</code> + <code>templates</code> folders.
+            <br><br>
+
             Below are some custom commands and package settings that are commonly used (and useful) when writing articles (on numerical analysis).
 
             <h2>Custom commands</h2>
-            <ul style="list-style-type:square; padding-left: 10%;">
-                <li><samp>\newcommand{\set}[1]{\left\lbrace #1 \right\rbrace }</samp></li>
-                <li><samp>\newcommand{\abs}[1]{\left|#1\right|}</samp></li>
-                <li><samp>\newcommand{\norm}[1]{\left\|#1\right\|}</samp></li>
-                <li><samp>\newcommand{\quoted}[1]{\textquotedblleft#1"}</samp></li>
-                <li><samp>\renewcommand{\arraystretch}{1.2}</samp></li>
-            </ul>
+            <pre>
+                \newcommand{\set}[1]{\left\lbrace #1 \right\rbrace}
+                \newcommand{\abs}[1]{\left|#1\right|}
+                \newcommand{\norm}[1]{\left\|#1\right\|}
+                \newcommand{\quoted}[1]{\textquotedblleft#1"}
+                
+                \renewcommand{\arraystretch}{1.2}
+                \renewcommand{\epsilon}{\varepsilon}
+
+                \DeclareMathOperator{\Range}{Range}
+                \DeclareMathOperator{\rk}{rk}
+                \DeclareMathOperator*{\diag}{diag}
+            </pre>
 
             <h2>Common packages</h2>
-            <ul style="list-style-type:square; padding-left: 10%;">
-                <li><samp>\usepackage[margin=3cm]{geometry}</samp></li>
-                <li><samp>\usepackage{amsmath, amssymb, amsthm}</samp></li>
-                <li><samp>\usepackage{mathtools, authblk, booktabs, xcolor}</samp></li>
-                <li><samp>\usepackage[bookmarks]{hyperref}</samp> with <samp>\hypersetup{colorlinks = true,linkcolor = blue,citecolor = red}</samp></li>
-            </ul>
+            <pre>
+                \usepackage{amsmath, amssymb, amsthm}
+                \usepackage[margin=3cm]{geometry}
+                \usepackage{mathtools, authblk, booktabs, xcolor}
+                \usepackage[bookmarks]{hyperref}
+                \usepackage[maxbibnames=1000,backend=bibtex,sorting=nyt]{biblatex}
 
+                \hypersetup{
+                    colorlinks = true,
+                    linkcolor = blue,
+                    citecolor = red
+                }
+                \graphicspath{ {./figures/} }
+                \addbibresource{./references.bib}
+            </pre>
 		</article>
 		<script src="/assets/js/headerNav.js"></script>
 	</body>

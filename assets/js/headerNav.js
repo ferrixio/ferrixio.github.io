@@ -28,3 +28,19 @@ mainHeader.innerHTML = `
 `;
 
 document.body.prepend(mainHeader);
+
+// Trim indentation from html in <pre> tag
+document.querySelectorAll('pre').forEach(pre => {
+    const lines = pre.textContent.split('\n');
+
+    // Removes empty lines from beginning and ending
+    while (lines.length && !lines[0].trim()) lines.shift();
+    while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+
+    // Min indentation
+    const indent = Math.min(
+        ...lines.filter(line => line.trim()).map(line => line.match(/^\s*/)[0].length)
+    );
+
+    pre.textContent = lines.map(line => line.slice(indent)).join('\n');
+});

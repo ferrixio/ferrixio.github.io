@@ -16,36 +16,43 @@
 			Have you also had a right old struggle getting it to work?<br>
 			I might have managed to find a way to make it work (more or less) by piecing together a few answers from various online forums.
 			<br><br>
-			I can’t promise it will work on every distribution, but it certainly does on Ubuntu 25.10 with Wayland.
+			I can not promise it will work on every distribution, but it certainly does on Ubuntu 25.10/Fedora 44 with Wayland.
 
 			<h4>Installation steps</h4>
 			<ol type="1">
 				<li>Download the version of MATLAB you want from the site</li>
-				<li>Run <samp>sudo unzip -X -K  matlab_version_Linux.zip</samp></li>
+				<li>Run <code>sudo unzip -X -K  matlab_version_Linux.zip</code></li>
 				<li>Open terminal in that folder</li>
 				<li>Run this to install:
-					<code>
-						xhost +SI:localuser:root<br>
-						sudo -H ./install<br>
+					<pre>
+						xhost +SI:localuser:root
+						sudo -H ./install
 						xhost -SI:localuser:root
-					</code>
+					</pre>
 				</li>
-				<li>Add a link to the application: <samp>/usr/local/MATLAB/version/bin/glnxa64/MATLAB</samp> with option -desktop</li>
+				<li>Add a link to the application: <code>/usr/local/MATLAB/version/bin/glnxa64/MATLAB</code> with option -desktop</li>
 			</ol>
-			The icon for MATLAB application is in <samp>/usr/local/MATLAB/version/bin/glnxa64/cef_resources</samp>.
+			The icon for MATLAB application is in <code>/usr/local/MATLAB/version/bin/glnxa64/cef_resources</code>.
 			<br>
-			The icon for `.m` files is <samp>/usr/local/MATLAB/version/toolbox/matlab/icons/appcontainer.ico</samp>.
+			The icon for `.m` files is <code>/usr/local/MATLAB/version/toolbox/matlab/icons/appcontainer.ico</code>.
 			
 			<fieldset class="note">
 				<legend>important note</legend>
 				If MATLAB does not work or crashes during initialization run the following code to reinstall the service-host:
-				<code>
-					wget https://www.mathworks.com/MathWorksServiceHost/glnxa64/ReinstallMathWorksServiceHost<br>
-					chmod +x ReinstallMathWorksServiceHost<br>
-					./ReinstallMathWorksServiceHost<br>
+				<pre>
+					wget https://www.mathworks.com/MathWorksServiceHost/glnxa64/ReinstallMathWorksServiceHost
+					chmod +x ReinstallMathWorksServiceHost
+					./ReinstallMathWorksServiceHost
 					chmod -x ReinstallMathWorksServiceHost
-				</code>
-			</fieldset>
+				</pre></fieldset>
+
+			<h4>Rescale UI</h4>
+			To manually rescale the UI from the command line use
+			<pre>
+				s = settings;
+				s.matlab.desktop.Zoom.PersonalValue = value;
+			</pre>
+
 		</article>
 
 		<script src="../assets/js/headerNav.js"></script>

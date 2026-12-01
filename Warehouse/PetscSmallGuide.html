@@ -27,48 +27,48 @@
 			<h2>Quick installation</h2>
 			You can follow the steps <a href="https://petsc.org/release/install/" target="_blank">here</a>, but if you want a quick guide, here it is:
 			<ol type="1">
-				<li>In a folder of your choice run <samp>git clone -b release https://gitlab.com/petsc/petsc.git petsc</samp></li>
-				<li>Get in the folder with <samp>cd petsc</samp></li>
-				<li>To force a specific version use <samp>git checkout vMAJOR.MINOR.PATCH</samp></li>
+				<li>In a folder of your choice run <code>git clone -b release https://gitlab.com/petsc/petsc.git petsc</code></li>
+				<li>Get in the folder with <code>cd petsc</code></li>
+				<li>To force a specific version use <code>git checkout vMAJOR.MINOR.PATCH</code></li>
 				<li>My personal configuration is
-				<code>
-					./configure --with-cc=gcc --with-cxx=g++ --with-fc=gfortran
-					--download-mpich --download-fblaslapack --download-hdf5 --download-cmake
-					--with-mpi=1 --with-debugging=0
+				<pre>
+					./configure --with-mpi=1 --with-debugging=0 --with-cc=gcc --with-cxx=g++ --with-fc=gfortran 
+					--download-mpich --download-fblaslapack --download-cmake 
 					--COPTFLAGS=-O3 -march=native -mtune=native -mavx2
 					--CXXOPTFLAGS=-O3 -march=native -mtune=native -mavx2
 					--FOPTFLAGS=-O3 -march=native -mtune=native -mavx2
-				</code>
+				</pre>
 				where
 				<ul style="list-style-type:disc">
-					<li><b>make, gcc, g++, gfortran, gawk</b> are required packages to be already installed before configuration;</li>
-					<li>mpich, fblaslapack, hdf5 and cmake are required packages downloaded during the configuration
-						(hdf5 is optional, use it if you expect to export data in .h5 format);</li>
+					<li><b>make</b>, <b>gcc</b>, <b>g++</b>, <b>gfortran</b> and <b>gawk</b> are required packages to be already installed before configuration;</li>
+					<li><b>mpich</b>, <b>fblaslapack</b> and <b>cmake</b> are required packages downloaded during the configuration;</li>
 					<li>it configures the mpi mode and turns the debug mode off (to gain performance).
-						If you want to configure PETSc in debug mode use <samp>--with-debugging=1</samp>;</li>
+						If you want to configure PETSc in debug mode use <code>--with-debugging=1</code>;</li>
 					<li>C, C++ and Fortran files are always compiled with the optimization label "-O3".
-						If you don't want the compiler to alter the arithmetic, use the label "-O2".</li>
+						If you don't want the compiler to alter the arithmetic, use the label "-O2";</li>
+					<li>if you plan to use `.h5` files, add <code>--download-hdf5</code>;</li>
+					<li>if you plan to use `fftw`, add <code>--download-fftw</code> and <code>--with-scalar-type=complex</code>.</li>
 				</ul>
 				</li>
 			</ol>
 
 			<h2>Eigen support</h2>
 			If you need to use the Eigen-C++ library you can simply unpack them via git somewhere and then add their path in the Makefile:
-			<code>CXXFLAGS = -g3 -I/path-to-eigen</code>
+			<pre>CXXFLAGS = -g3 -I/path-to-eigen</pre>
 
 			<h2>Custom profiling</h2>
-			If you need to measure the runtime of your program, the <samp>-log_view</samp> option will show you the total CPU time.
-			On the other hand, if you need to measure the time taken by a specific routine, you can use the <samp>PetscLogStage</samp> variable 
+			If you need to measure the runtime of your program, the <code>-log_view</code> option will show you the total CPU time.
+			On the other hand, if you need to measure the time taken by a specific routine, you can use the <code>PetscLogStage</code> variable 
 			(full guide <a href="https://petsc.org/release/manual/profiling/#profiling-application-codes" target="_blank">here</a>).<br>
 			This is a generic example:
-			<code>
-				PetscLogStage stagenum;<br>
-				PetscLogStageRegister("Name of the stage", &stagenum);	// Register the stage in the system<br>
-				PetscLogStagePush(stagenum);							// Start the stopwatch<br>
-				/* stage of code here */<br>
-				PetscLogStagePop();										// Stop the stopwatch<br>
-			</code>
-			In this way, <samp>-log_view</samp> will show the CPU of the stopwatch associated to "stagenum".
+			<pre>
+				PetscLogStage stagenum;
+				PetscLogStageRegister("Name of the stage", &stagenum);	// Register the stage in the system
+				PetscLogStagePush(stagenum);				// Start the stopwatch
+				/* stage of code here */
+				PetscLogStagePop();					// Stop the stopwatch
+			</pre>
+			In this way, <code>-log_view</code> will show the CPU of the stopwatch associated to "stagenum".
 
 			<h2>More than one SNES on one DM</h2>
 			This is not an issue, this is done by design. If you want to use two nonlinear solvers (SNES) over one single grid (DM)
